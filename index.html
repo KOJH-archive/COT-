@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WTI Crude Oil COT Analysis Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/moment@2.29.4/moment.min.js"></script>
+</head>
+<body class="dark-theme">
+    <nav class="sidebar">
+        <div class="logo">
+            <span class="icon">🛢️</span>
+            <h1>Oil<span>COT</span></h1>
+        </div>
+        <div class="controls">
+            <div class="control-group">
+                <label>조회 기간 (Start Date)</label>
+                <input type="date" id="startDate" class="date-input">
+            </div>
+            <div class="control-group">
+                <label>종료 기간 (End Date)</label>
+                <input type="date" id="endDate" class="date-input">
+            </div>
+            <button id="updateBtn" class="primary-btn">분석 업데이트</button>
+        </div>
+        <div class="summary-stats" id="summaryStats">
+            <!-- Dynamic Summary Stats -->
+        </div>
+    </nav>
+
+    <main class="content">
+        <header class="top-bar">
+            <div class="header-info">
+                <h2>WTI Crude Oil 주체별 매매동향 분석</h2>
+                <p id="dateRangeDisplay">로딩 중...</p>
+            </div>
+            <div class="price-badge" id="priceBadge">
+                <span class="label">WTI Price</span>
+                <span class="value">$0.00</span>
+                <span class="change">0.00%</span>
+            </div>
+        </header>
+
+        <section class="dashboard-grid">
+            <div class="card main-chart-card">
+                <div class="card-header">
+                    <h3>Price vs Managed Money Net Position</h3>
+                    <p>투기적 거래 주체(Managed Money)와 유가 상관관계</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="priceCotChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card secondary-chart-card">
+                <div class="card-header">
+                    <h3>COT Index & Z-Score</h3>
+                    <p>심리적 과열 및 극단적 포지셔닝 분석 (52주 기준)</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="sentimentChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card financial-analysis-card">
+                <div class="card-header">
+                    <h3>금융공학적 분석 리포트</h3>
+                    <p>선거 기간 내 주체별 순포지션 및 통계</p>
+                </div>
+                <div class="analysis-grid" id="analysisReport">
+                    <div class="analysis-item">
+                        <span class="label">Managed Money (투기)</span>
+                        <span class="value" id="statMM">-</span>
+                    </div>
+                    <div class="analysis-item">
+                        <span class="label">Prod/Merc (상업)</span>
+                        <span class="value" id="statComm">-</span>
+                    </div>
+                    <div class="analysis-item">
+                        <span class="label">Swap Dealers (스왑)</span>
+                        <span class="value" id="statSwap">-</span>
+                    </div>
+                    <div class="analysis-item">
+                        <span class="label">Other Rept (기타)</span>
+                        <span class="value" id="statOther">-</span>
+                    </div>
+                    <div class="analysis-item" style="margin-top: 10px; border-top: 1px dashed var(--border-color); padding-top: 10px;">
+                        <span class="label">상관계수 (Price vs MM)</span>
+                        <span class="value" id="statCorr">-</span>
+                    </div>
+                    <div class="analysis-item">
+                        <span class="label">포지션 변동성 (MM)</span>
+                        <span class="value" id="statVol">-</span>
+                    </div>
+                    <div class="analysis-item">
+                        <span class="label">극단적 포지셔닝 시그널</span>
+                        <span class="value" id="statSignal">Neutral</span>
+                    </div>
+                </div>
+                <div class="insight-box" id="insightBox">
+                    데이터를 분석 중입니다...
+                </div>
+            </div>
+
+            <div class="card volume-chart-card">
+                <div class="card-header">
+                    <h3>Trading Volume & Open Interest</h3>
+                    <p>시장 유동성 및 거래 강도 분석</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="volumeOiChart"></canvas>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
