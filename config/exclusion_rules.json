@@ -1,0 +1,18 @@
+{
+  "excluded_keywords": [
+    "삼성전자",
+    "SK하이닉스",
+    "Nvidia",
+    "엔비디아",
+    "단일종목"
+  ],
+  "target_categories": {
+    "BOND": "채권형",
+    "MIXED_BOND_GROSS": "혼합채권형(전체)",
+    "MIXED_BOND_PURE": "순수 혼합채권형",
+    "MIXED_EQUITY": "혼합주식형",
+    "MMF_CORP": "법인 MMF",
+    "MMT": "특정금전신탁(MMT)",
+    "SINGLE_STOCK_HYBRID_ETF": "단일종목 채권혼합 ETF"
+  }
+}
